@@ -1,0 +1,553 @@
+/**
+ * Thumbnail Gallery Elementor - Frontend Styles
+ * Version: 1.0.0
+ */
+
+/* CSS Variables for easy theming */
+.tge-gallery {
+    --tge-height: 100%;
+    --tge-radius: 16px;
+    --tge-bg: transparent;
+    --tge-gap: 20px;
+    --tge-btn-size: 40px;
+    --tge-transition: all 0.3s ease;
+    --tge-thumbs-per-view: 4;
+    --tge-sidebar-width: 250px;
+    --tge-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --tge-thumb-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Main Gallery Container */
+.tge-gallery {
+    display: flex;
+    gap: 15px;
+    background: var(--tge-bg);
+    padding: 0;
+    position: relative;
+    font-family: inherit;
+}
+
+/* Empty state */
+.tge-gallery-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* Main Slider Section */
+.tge-main-slider {
+    width: 80%;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    height: var(--tge-height, 400px);
+    min-height: 300px;
+    border-radius: 16px !important;
+}
+
+.tge-main-swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.tge-main-swiper .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    overflow: hidden;
+}
+
+
+.tge-main-image {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.tge-lightbox-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.tge-lightbox-link:focus {
+    outline: none;
+}
+
+/* Navigation Buttons */
+.tge-navigation {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 10;
+}
+
+.tge-gallery .tge-nav-btn {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 13px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.20) !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.tge-gallery .tge-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.20) !important;
+    transform: scale(1.1) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+.tge-gallery .tge-nav-btn:focus {
+    outline: none !important;
+}
+
+.tge-gallery .tge-nav-btn:active {
+    transform: scale(0.95) !important;
+}
+
+/* Default chevron icons */
+.tge-gallery .tge-nav-icon {
+    width: 20px !important;
+    height: 20px !important;
+    position: relative !important;
+    display: block !important;
+}
+
+.tge-gallery .tge-nav-prev .tge-nav-icon::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 10px !important;
+    height: 10px !important;
+    border-left: 2px solid #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    transform: translate(-25%, -50%) rotate(45deg) !important;
+    transition: none !important;
+}
+
+.tge-gallery .tge-nav-next .tge-nav-icon::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 10px !important;
+    height: 10px !important;
+    border-right: 2px solid #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    transform: translate(-75%, -50%) rotate(-45deg) !important;
+    transition: none !important;
+}
+
+/* Custom button icons */
+.tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon {
+    width: 24px !important;
+    height: 24px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+.tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon::after {
+    display: none !important;
+}
+
+/* Ensure custom background images set via JavaScript are preserved */
+.tge-gallery .tge-nav-btn .tge-nav-icon[style*="background-image"] {
+    background-image: var(--custom-bg-image) !important;
+}
+
+/* Sidebar Section */
+.tge-sidebar {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: var(--tge-height, 400px);
+    min-height: 300px;
+    max-height: 100vh;
+    background: transparent;
+}
+
+/* Thumbnails Slider */
+.tge-thumbs-slider {
+    flex: 1;
+    max-height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+.tge-thumbs-swiper {
+    height: 100%;
+    max-height: 100%;
+    flex: 1;
+    background: transparent;
+}
+
+.tge-thumbs-swiper .swiper-wrapper {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    background-color: transparent !important;
+}
+
+.tge-thumbs-swiper .swiper-slide {
+    /* Use calculated height if available, otherwise fallback to percentage calculation */
+    height: var(--tge-calculated-thumb-height, calc((100% - (var(--tge-thumbs-per-view) - 1) * 16px) / var(--tge-thumbs-per-view))) !important;
+    width: 100%;
+    flex-shrink: 0;
+    margin-bottom: 16px !important;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: opacity 0.3s ease;
+    
+    /* Ensure minimum and maximum sizes relative to main image */
+    min-height: 60px;
+    max-height: 150px;
+    
+    /* Clean styling without border radius */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    
+    /* Default opacity for inactive thumbnails */
+    opacity: 1;
+}
+
+/* Remove last margin */
+.tge-thumbs-swiper .swiper-slide:last-child {
+    margin-bottom: 0;
+}
+
+/* Active thumbnail state - full opacity */
+.tge-thumbs-swiper .swiper-slide-thumb-active {
+    opacity: 1;
+}
+
+/* Hover state for better UX */
+.tge-thumbs-swiper .swiper-slide:hover {
+    opacity: 0.7;
+}
+
+/* Active thumbnail stays at full opacity on hover */
+.tge-thumbs-swiper .swiper-slide-thumb-active:hover {
+    opacity: 1;
+}
+
+.tge-thumb-image {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: var(--tge-transition);
+    /* Image sharpening for better clarity */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: optimizeQuality;
+    /* Prevent blurry scaling */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Features Section */
+.tge-features {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-shrink: 0; /* Don't shrink when thumbnails need space */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.tge-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.tge-feature-item:last-child {
+    margin-bottom: 0;
+}
+
+.tge-feature-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tge-feature-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.tge-feature-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tge-feature-label {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    color: #1f2937;
+}
+
+.tge-feature-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #6b7280;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .tge-gallery {
+        --tge-gap: 18px;
+    }
+    
+    /* Maintain percentage layout on tablet */
+    .tge-main-slider {
+        width: 75%;
+    }
+    
+    .tge-sidebar {
+        width: 25%;
+    }
+}
+
+@media (max-width: 767px) {
+
+
+    
+    .tge-gallery {
+        flex-direction: column;
+        --tge-gap: 16px;
+    }
+    
+    .tge-sidebar {
+        width: 100%;
+        order: 2;
+        height: auto;
+        min-height: auto;
+        max-height: none;
+    }
+    
+    .tge-main-slider {
+        width: 100%;
+        order: 1;
+        min-height: 180px;
+        height: 400px;
+    }
+    
+    .tge-thumbs-slider {
+        flex: none;
+        height: auto;
+        max-height: none;
+    }
+    
+    /* Horizontal thumbnails on mobile */
+    .tge-thumbs-swiper {
+        height: 90px;
+        width: 100%;
+        overflow: hidden;
+        padding: 0 4px; /* Small padding to prevent edge cutoff */
+    }
+    
+    .tge-thumbs-swiper .swiper-wrapper {
+        flex-direction: row;
+        height: 90px;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    .tge-thumbs-swiper .swiper-slide {
+        /* Force exactly 3 slides to be visible */
+        width: calc((100% - 16px) / 3) !important; /* 16px = 2 gaps of 8px */
+        flex-shrink: 0 !important;
+        margin-bottom: 0 !important;
+        margin-right: 8px !important;
+        height: 90px;
+    }
+    
+    .tge-navigation {
+        bottom: 16px;
+        gap: 12px;
+    }
+    
+    .tge-nav-btn {
+        --tge-btn-size: 44px;
+    }
+    
+    .tge-features {
+        margin-top: 16px;
+        padding: 16px;
+    }
+    
+    .tge-feature-item {
+        margin-bottom: 12px;
+        gap: 12px;
+    }
+    
+    .tge-feature-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tge-gallery {
+        --tge-gap: 12px;
+    }
+    
+    .tge-main-slider {
+        width: 100%;
+        min-height: 160px;
+    }
+    
+    .tge-thumbs-swiper {
+        height: 70px;
+        width: 100%;
+        overflow: hidden;
+        padding: 0 4px;
+    }
+    
+    .tge-thumbs-swiper .swiper-wrapper {
+        height: 70px;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    .tge-thumbs-swiper .swiper-slide {
+        width: calc((100% - 16px) / 3) !important;
+        flex-shrink: 0 !important;
+        margin-bottom: 0 !important;
+        margin-right: 8px !important;
+        height: 70px !important;
+    }
+    
+    .tge-navigation {
+        bottom: 12px;
+        gap: 8px;
+    }
+    
+    .tge-nav-btn {
+        --tge-btn-size: 40px;
+    }
+    
+    .tge-nav-icon {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .tge-nav-prev .tge-nav-icon::after,
+    .tge-nav-next .tge-nav-icon::after {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .tge-features {
+        padding: 12px;
+    }
+    
+    .tge-feature-item {
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .tge-feature-icon {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Focus and accessibility improvements */
+.tge-gallery:focus-within .tge-nav-btn:focus {
+    outline: none;
+}
+
+.tge-thumbs-swiper .swiper-slide:focus {
+    outline: none;
+}
+
+/* Print styles */
+@media print {
+    .tge-navigation,
+    .tge-thumbs-slider {
+        display: none !important;
+    }
+    
+    .tge-gallery {
+        background: none !important;
+        padding: 0 !important;
+    }
+    
+    .tge-main-slider {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* High specificity overrides for Elementor compatibility */
+.elementor-widget-container .tge-gallery .tge-nav-btn,
+.elementor .tge-gallery .tge-nav-btn,
+body .tge-gallery .tge-nav-btn {
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+.elementor-widget-container .tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon,
+.elementor .tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon,
+body .tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon {
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.elementor-widget-container .tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon::after,
+.elementor .tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon::after,
+body .tge-gallery .tge-nav-btn.has-custom-icon .tge-nav-icon::after {
+    display: none !important;
+}
